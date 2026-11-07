@@ -1,6 +1,25 @@
 # GDGoC TUP Manila
 
-The GDGoC TUP Manila website was redeveloped from a static HTML, CSS, and JavaScript page into a Next.js application. The existing page content, responsive design, styles, and interactive features were carried over. The homepage is rendered from `app/page.jsx`, the projects page is available at `/project`, and the team page is available at `/team`. The pages share document setup and theme behavior from `app/layout.jsx`. Static assets, stylesheets, and the existing interaction script are served from `public/`.
+This repository contains the redeveloped website for Google Developer Groups on Campus at TUP Manila.
+
+## About the redevelopment
+
+
+This redevelopment uses **Next.js 16, React 19, and JavaScript with JSX**. It preserves the site's content, responsive styling, and interactive behavior while organizing the experience as a Next.js App Router application.
+
+### What changed and improved
+
+- Replaced the Vite single-page app setup with Next.js App Router pages.
+- Added separate, directly addressable pages for the home page, projects, and team.
+- Centralized shared document setup and theme behavior in the root layout.
+- Added page-specific titles and descriptions using Next.js metadata.
+- Kept the existing styles, static assets, and interaction script in Next.js's `public/` directory.
+
+## Routes
+
+- `/` — Home
+- `/project` — Projects
+- `/team` — Team
 
 ## Requirements
 
