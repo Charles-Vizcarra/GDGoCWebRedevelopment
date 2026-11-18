@@ -39,6 +39,72 @@ const projectTeams = [
   },
 ];
 
+const projectLayoutPreviews = [
+  {
+    year: "Year",
+    category: "Project category",
+    title: "Project title goes here",
+    description:
+      "Add a short description of the project, the problem it solves, and who it helps.",
+    technologies: ["Technology", "Technology"],
+    team: "Team or department",
+    size: "preview-card-tall",
+  },
+  {
+    year: "Year",
+    category: "Web application",
+    title: "Another project title",
+    description: "A brief overview of this project and what makes it useful.",
+    technologies: ["Framework", "Database"],
+    team: "Project team",
+    size: "preview-card-short",
+  },
+  {
+    year: "Year",
+    category: "Mobile application",
+    title: "A third project example",
+    description:
+      "Describe the goal, the main features, and the experience the team created.",
+    technologies: ["Platform", "Language"],
+    team: "Project team",
+    size: "preview-card-medium",
+  },
+  {
+    year: "Year",
+    category: "Community project",
+    title: "Your next project",
+    description:
+      "Project entries can include a summary, tools used, contributors, and a link.",
+    technologies: ["Tool", "Tool"],
+    team: "Team or department",
+    size: "preview-card-medium",
+  },
+];
+
+function ProjectPreviewCard({ project, index, className = "" }) {
+  return (
+    <article
+      className={`project-preview-card ${project.size} ${className}`.trim()}
+    >
+      <div className="project-preview-image" role="img" aria-label="Project image placeholder">
+        <span>Project image</span>
+        <small>{String(index + 1).padStart(2, "0")}</small>
+      </div>
+      <div className="project-preview-content">
+        <p className="project-preview-category">{project.category}</p>
+        <h2>{project.title}</h2>
+        <p className="project-preview-description">{project.description}</p>
+        <div className="project-preview-tags" aria-label="Technology placeholders">
+          {project.technologies.map((technology, technologyIndex) => (
+            <span key={`${technology}-${technologyIndex}`}>{technology}</span>
+          ))}
+        </div>
+        <p className="project-preview-team">{project.team}</p>
+      </div>
+    </article>
+  );
+}
+
 export default function ProjectsPage() {
   return (
     <>
@@ -126,7 +192,7 @@ export default function ProjectsPage() {
         </nav>
 
         <div className="header-actions">
-          <a className="sign-in" href="#join">
+          <a className="sign-in" href="/login">
             Sign in
           </a>
           <button
@@ -153,7 +219,7 @@ export default function ProjectsPage() {
         </div>
       </header>
 
-      <main className="projects-page">
+      <main className="projects-page" data-project-layout="gallery">
         <section className="projects-page-hero" aria-labelledby="projects-page-title">
           <p className="section-kicker">
             <span>Made together</span>
@@ -170,55 +236,149 @@ export default function ProjectsPage() {
           </p>
         </section>
 
-        <section className="project-showcase" aria-label="Featured project">
-          <article className="project-card">
-            <div className="project-logo-tile">
-              <img
-                className="project-logo"
-                src="/assets/gdgoc-mark.png"
-                alt="GDGoC TUP Manila mark"
-              />
-            </div>
-            <div className="project-card-content">
-              <p className="project-card-eyebrow">Featured project</p>
-              <h2>GDGoC TUPM - Official Website</h2>
-              <p className="project-card-description">
-                Welcome to the Google Developer Groups on Campus - TUP Manila website.
-                Immerse yourself in a community of dedicated members, uncover a diverse
-                array of services, and actively engage in the development of unforgettable
-                projects!
-              </p>
-              <div className="project-teams">
-                {projectTeams.map((team) => (
-                  <section className="project-team" key={team.name} aria-label={team.name}>
-                    <h3>{team.name}</h3>
-                    <ul>
-                      {team.members.map((member) => (
-                        <li key={member}>{member}</li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
-              </div>
-              <a
-                className="button button-red project-card-cta"
-                href="https://www.gdgoctupm.com"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View Project <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-        </section>
+        <details className="team-layout-picker project-layout-picker">
+          <summary className="team-layout-picker-trigger">
+            <span>Project layout</span>
+            <strong data-project-layout-current>Gallery</strong>
+            <span className="team-layout-picker-icon" aria-hidden="true">
+              ▾
+            </span>
+          </summary>
+          <div className="team-layout-options" role="group" aria-label="Choose a project layout">
+            <button type="button" data-project-layout-option="gallery" aria-pressed="true">
+              Gallery
+            </button>
+            <button type="button" data-project-layout-option="editorial" aria-pressed="false">
+              Editorial
+            </button>
+            <button type="button" data-project-layout-option="masonry" aria-pressed="false">
+              Masonry
+            </button>
+            <button type="button" data-project-layout-option="timeline" aria-pressed="false">
+              Timeline
+            </button>
+          </div>
+        </details>
 
-        <section className="projects-coming-soon" aria-label="More projects coming soon">
-          <span className="project-screw project-screw-top-left" aria-hidden="true"></span>
-          <span className="project-screw project-screw-top-right" aria-hidden="true"></span>
-          <span className="project-screw project-screw-bottom-left" aria-hidden="true"></span>
-          <span className="project-screw project-screw-bottom-right" aria-hidden="true"></span>
-          <p>Stay Tuned for more upcoming Projects!</p>
-        </section>
+        <div className="project-layout-content">
+          <section className="project-gallery-preview" aria-label="Gallery project preview">
+            <p className="project-preview-note">Sample content preview</p>
+            <div className="project-gallery-grid">
+              {projectLayoutPreviews.map((project, index) => (
+                <ProjectPreviewCard
+                  key={project.title}
+                  project={project}
+                  index={index}
+                  className="project-gallery-card"
+                />
+              ))}
+            </div>
+          </section>
+
+          <section className="project-editorial-preview" aria-label="Editorial project preview">
+            <p className="project-preview-note">Sample content preview</p>
+            <div className="project-editorial-list">
+              {projectLayoutPreviews.map((project, index) => (
+                <ProjectPreviewCard
+                  key={project.title}
+                  project={project}
+                  index={index}
+                  className={index === 0 ? "project-editorial-featured" : "project-editorial-card"}
+                />
+              ))}
+            </div>
+          </section>
+
+          <section className="project-masonry-preview" aria-label="Masonry project preview">
+            <p className="project-preview-note">Sample content preview</p>
+            <div className="project-masonry-grid">
+              {projectLayoutPreviews.map((project, index) => (
+                <ProjectPreviewCard key={project.title} project={project} index={index} />
+              ))}
+            </div>
+          </section>
+
+          <section className="project-timeline-preview" aria-label="Timeline project preview">
+            <p className="project-preview-note">Sample content preview</p>
+            <ol className="project-timeline-list">
+              {projectLayoutPreviews.map((project, index) => (
+                <li className="project-timeline-entry" key={project.title}>
+                  <div className="project-timeline-year">
+                    <span>{project.year}</span>
+                    <i aria-hidden="true"></i>
+                  </div>
+                  <article className="project-timeline-card">
+                    <div className="project-preview-image" aria-label="Project image placeholder">
+                      <span>Project image</span>
+                      <small>{String(index + 1).padStart(2, "0")}</small>
+                    </div>
+                    <div className="project-preview-content">
+                      <p className="project-preview-category">{project.category}</p>
+                      <h2>{project.title}</h2>
+                      <p className="project-preview-description">{project.description}</p>
+                      <div className="project-preview-tags" aria-label="Technology placeholders">
+                        {project.technologies.map((technology, technologyIndex) => (
+                          <span key={`${technology}-${technologyIndex}`}>{technology}</span>
+                        ))}
+                      </div>
+                      <p className="project-preview-team">{project.team}</p>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="project-showcase" aria-label="Featured project">
+            <article className="project-card">
+              <div className="project-logo-tile">
+                <img
+                  className="project-logo"
+                  src="/assets/gdgoc-mark.png"
+                  alt="GDGoC TUP Manila mark"
+                />
+              </div>
+              <div className="project-card-content">
+                <p className="project-card-eyebrow">Featured project</p>
+                <h2>GDGoC TUPM - Official Website</h2>
+                <p className="project-card-description">
+                  Welcome to the Google Developer Groups on Campus - TUP Manila website.
+                  Immerse yourself in a community of dedicated members, uncover a diverse
+                  array of services, and actively engage in the development of unforgettable
+                  projects!
+                </p>
+                <div className="project-teams">
+                  {projectTeams.map((team) => (
+                    <section className="project-team" key={team.name} aria-label={team.name}>
+                      <h3>{team.name}</h3>
+                      <ul>
+                        {team.members.map((member) => (
+                          <li key={member}>{member}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+                <a
+                  className="button button-red project-card-cta"
+                  href="https://www.gdgoctupm.com"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Project <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </section>
+
+          <section className="projects-coming-soon" aria-label="More projects coming soon">
+            <span className="project-screw project-screw-top-left" aria-hidden="true"></span>
+            <span className="project-screw project-screw-top-right" aria-hidden="true"></span>
+            <span className="project-screw project-screw-bottom-left" aria-hidden="true"></span>
+            <span className="project-screw project-screw-bottom-right" aria-hidden="true"></span>
+            <p>Stay Tuned for more upcoming Projects!</p>
+          </section>
+        </div>
       </main>
 
       <footer className="site-footer projects-page-footer" id="join">

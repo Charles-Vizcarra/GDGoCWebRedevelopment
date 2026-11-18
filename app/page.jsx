@@ -1,3 +1,26 @@
+function HomeImageLayoutPicker({ section, label }) {
+  return (
+    <details className="team-layout-picker home-section-image-picker" data-home-image-picker={section}>
+      <summary className="team-layout-picker-trigger">
+        <span>{label}</span>
+        <strong data-home-image-layout-current>Framed</strong>
+        <span className="team-layout-picker-icon" aria-hidden="true">▾</span>
+      </summary>
+      <div className="team-layout-options" role="group" aria-label={`Choose the ${label.toLowerCase()} layout`}>
+        <button type="button" data-home-image-layout-option="framed" aria-pressed="true">
+          Framed
+        </button>
+        <button type="button" data-home-image-layout-option="background" aria-pressed="false">
+          Full background
+        </button>
+        <button type="button" data-home-image-layout-option="wide" aria-pressed="false">
+          Wide banner
+        </button>
+      </div>
+    </details>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -36,7 +59,7 @@ export default function Home() {
             </nav>
       
             <div className="header-actions">
-              <a className="sign-in" href="#join">Sign in</a>
+              <a className="sign-in" href="/login">Sign in</a>
               <button className="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
                 <svg className="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="4" />
@@ -51,8 +74,35 @@ export default function Home() {
             </div>
           </header>
       
-          <main>
-            <section className="hero" id="home" aria-labelledby="hero-title">
+          <div className="home-layout-controls">
+            <details className="team-layout-picker home-layout-picker">
+              <summary className="team-layout-picker-trigger">
+                <span>Home layout</span>
+                <strong data-home-layout-current>Community first</strong>
+                <span className="team-layout-picker-icon" aria-hidden="true">
+                  ▾
+                </span>
+              </summary>
+              <div className="team-layout-options" role="group" aria-label="Choose a home page layout">
+                <button type="button" data-home-layout-option="community" aria-pressed="true">
+                  Community first
+                </button>
+                <button type="button" data-home-layout-option="projects" aria-pressed="false">
+                  Projects first
+                </button>
+                <button type="button" data-home-layout-option="learning" aria-pressed="false">
+                  Learning journey
+                </button>
+                <button type="button" data-home-layout-option="about" aria-pressed="false">
+                  About first
+                </button>
+              </div>
+            </details>
+          </div>
+
+          <main className="home-page" data-home-layout="community">
+            <section className="hero" id="home" data-home-image-layout="framed" aria-labelledby="hero-title">
+              <HomeImageLayoutPicker section="hero" label="Hero image" />
               <div className="hero-copy">
                 <p className="eyebrow"><span className="eyebrow-dot"></span> AY 2026 — 2027</p>
                 <h1 id="hero-title"><span className="google-wordmark">Google</span><br />Developer Groups<br />on Campus</h1>
@@ -142,7 +192,8 @@ export default function Home() {
               </div>
             </section>
       
-            <section className="about-section content-section" id="team" aria-labelledby="about-title">
+            <section className="about-section content-section" id="team" data-home-image-layout="framed" aria-labelledby="about-title">
+              <HomeImageLayoutPicker section="about-section" label="About image" />
               <div className="section-inner two-column">
                 <div className="section-copy">
                   <p className="section-kicker"><span>01</span> A community that builds together</p>
@@ -179,7 +230,8 @@ export default function Home() {
               </div>
             </section>
       
-            <section className="projects-section content-section" id="projects" aria-labelledby="projects-title">
+            <section className="projects-section content-section" id="projects" data-home-image-layout="framed" aria-labelledby="projects-title">
+              <HomeImageLayoutPicker section="projects-section" label="Projects image" />
               <div className="section-inner two-column reverse-on-mobile">
                 <div className="illustration-frame illustration-projects">
                   <div className="photo-placeholder photo-placeholder-projects" role="img" aria-label="Placeholder for students collaborating on a project">
@@ -212,7 +264,8 @@ export default function Home() {
               </div>
             </section>
       
-            <section className="learning-section content-section" id="learning" aria-labelledby="learning-title">
+            <section className="learning-section content-section" id="learning" data-home-image-layout="framed" aria-labelledby="learning-title">
+              <HomeImageLayoutPicker section="learning-section" label="Learning image" />
               <div className="section-inner two-column">
                 <div className="section-copy">
                   <p className="section-kicker"><span>03</span> Skills for what’s next</p>
@@ -253,7 +306,8 @@ export default function Home() {
               </div>
             </section>
       
-            <section className="faq-section content-section" id="faqs" aria-labelledby="faq-title">
+            <section className="faq-section content-section" id="faqs" data-home-image-layout="framed" aria-labelledby="faq-title">
+              <HomeImageLayoutPicker section="faq-section" label="FAQ image" />
               <div className="section-inner faq-layout">
                 <div className="faq-illustration">
                   <p className="section-kicker"><span>04</span> Good to know</p>

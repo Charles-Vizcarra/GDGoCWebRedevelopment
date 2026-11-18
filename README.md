@@ -11,6 +11,7 @@ This redevelopment uses **Next.js 16, React 19, and JavaScript with JSX**. It pr
 
 - Replaced the Vite single-page app setup with Next.js App Router pages.
 - Added separate, directly addressable pages for the home page, projects, and team.
+- Added a member login page UI; authentication is not yet connected.
 - Centralized shared document setup and theme behavior in the root layout.
 - Added page-specific titles and descriptions using Next.js metadata.
 - Kept the existing styles, static assets, and interaction script in Next.js's `public/` directory.
@@ -20,6 +21,7 @@ This redevelopment uses **Next.js 16, React 19, and JavaScript with JSX**. It pr
 - `/` — Home
 - `/project` — Projects
 - `/team` — Team
+- `/login` — Member login UI (authentication not yet connected)
 
 ## Requirements
 

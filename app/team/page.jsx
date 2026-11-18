@@ -18,24 +18,28 @@ const departments = [
 function MemberCard({ index, role }) {
   return (
     <article className="team-member-card">
-      <p className="team-member-name">Name placeholder {String(index + 1).padStart(2, "0")}</p>
-      <p className="team-member-role">{role}</p>
-      <div className="team-photo-placeholder" role="img" aria-label="Photo placeholder">
-        <span className="team-photo-silhouette" aria-hidden="true">
-          <i></i>
-          <b></b>
-        </span>
-        <span>Photo placeholder</span>
+      <div className="team-member-avatar" aria-hidden="true">
+        <span>GD</span>
+      </div>
+      <div className="team-member-info">
+        <h3 className="team-member-name">
+          Name placeholder {String(index + 1).padStart(2, "0")}
+        </h3>
+        <p className="team-member-role">{role}</p>
       </div>
     </article>
   );
 }
 
-function MemberGrid({ count, role }) {
+function MemberGrid({ count, role, startIndex = 0, className = "" }) {
   return (
-    <div className="team-member-grid">
+    <div className={`team-member-grid ${className}`.trim()}>
       {Array.from({ length: count }, (_, index) => (
-        <MemberCard key={`${role}-${index}`} index={index} role={role} />
+        <MemberCard
+          key={`${role}-${startIndex + index}`}
+          index={startIndex + index}
+          role={role}
+        />
       ))}
     </div>
   );
@@ -128,7 +132,7 @@ export default function TeamPage() {
         </nav>
 
         <div className="header-actions">
-          <a className="sign-in" href="#join">
+          <a className="sign-in" href="/login">
             Sign in
           </a>
           <button
@@ -155,7 +159,7 @@ export default function TeamPage() {
         </div>
       </header>
 
-      <main className="team-page">
+      <main className="team-page" data-team-layout="featured">
         <section className="team-page-hero" aria-labelledby="team-page-title">
           <p className="section-kicker">
             <span>Meet the people behind the community</span>
@@ -171,9 +175,65 @@ export default function TeamPage() {
           </p>
         </section>
 
+        <details className="team-layout-picker">
+          <summary className="team-layout-picker-trigger">
+            <span>Team layout</span>
+            <strong data-team-layout-current>Featured exec heads</strong>
+            <span className="team-layout-picker-icon" aria-hidden="true">
+              ▾
+            </span>
+          </summary>
+          <div className="team-layout-options" role="group" aria-label="Choose a team layout">
+            <button type="button" data-team-layout-option="cards" aria-pressed="false">
+              Normal
+            </button>
+            <button type="button" data-team-layout-option="featured" aria-pressed="true">
+              Featured exec heads
+            </button>
+            <button type="button" data-team-layout-option="departments" aria-pressed="false">
+              Dept groups
+            </button>
+            <button type="button" data-team-layout-option="list" aria-pressed="false">
+              small list lang
+            </button>
+          </div>
+        </details>
+
         <section className="team-roster-section" aria-labelledby="executive-board-title">
           <h2 id="executive-board-title">Executive Board Officers</h2>
-          <MemberGrid count={8} role="Executive Board Officer" />
+          <div className="team-cards-view">
+            <MemberGrid
+              count={8}
+              role="Executive Board Officer"
+              className="team-executive-cards"
+            />
+          </div>
+          <div className="team-featured-view">
+            <div className="team-featured-roster">
+              <h3 className="team-roster-subtitle">Featured officers</h3>
+              <MemberGrid
+                count={3}
+                role="Executive Board Officer"
+                className="team-featured-grid"
+              />
+            </div>
+            <div className="team-compact-roster">
+              <h3 className="team-roster-subtitle">Executive board</h3>
+              <MemberGrid
+                count={5}
+                role="Executive Board Officer"
+                startIndex={3}
+                className="team-compact-grid"
+              />
+            </div>
+          </div>
+          <div className="team-list-view">
+            <MemberGrid
+              count={8}
+              role="Executive Board Officer"
+              className="team-compact-grid team-executive-list"
+            />
+          </div>
         </section>
 
         <section className="team-roster-section team-adviser-section" aria-labelledby="adviser-title">
@@ -181,12 +241,24 @@ export default function TeamPage() {
           <MemberGrid count={1} role="Faculty Adviser" />
         </section>
 
-        <section className="team-departments" aria-labelledby="departments-title">
+        <section
+          className="team-departments team-department-directory"
+          aria-labelledby="departments-title"
+        >
           <h2 id="departments-title">GDGoC TUPM Departments</h2>
-          {departments.map((department) => (
+          {departments.map((department, index) => (
             <section className="team-roster-section department-section" key={department}>
-              <h3>{department}</h3>
-              <MemberGrid count={4} role={`${department} member`} />
+              <h3>
+                <span className="department-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {department}
+              </h3>
+              <MemberGrid
+                count={4}
+                role={`${department} member`}
+                className="team-compact-grid department-member-grid"
+              />
             </section>
           ))}
         </section>
