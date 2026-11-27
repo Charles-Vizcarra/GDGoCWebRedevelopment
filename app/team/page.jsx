@@ -18,14 +18,18 @@ const departments = [
 function MemberCard({ index, role }) {
   return (
     <article className="team-member-card">
-      <div className="team-member-avatar" aria-hidden="true">
-        <span>GD</span>
-      </div>
       <div className="team-member-info">
         <h3 className="team-member-name">
           Name placeholder {String(index + 1).padStart(2, "0")}
         </h3>
         <p className="team-member-role">{role}</p>
+      </div>
+      <div className="team-member-photo" aria-hidden="true">
+        <svg className="team-member-avatar" viewBox="0 0 120 150">
+          <circle cx="60" cy="33" r="20" />
+          <path d="M22 124v-18c0-22 17-39 38-39s38 17 38 39v18c0 5-4 9-9 9H31c-5 0-9-4-9-9Z" />
+        </svg>
+        <span className="team-member-photo-label">Photo placeholder</span>
       </div>
     </article>
   );
@@ -174,30 +178,6 @@ export default function TeamPage() {
             <span className="text-green">nurtures</span> student developers at TUP Manila.
           </p>
         </section>
-
-        <details className="team-layout-picker">
-          <summary className="team-layout-picker-trigger">
-            <span>Team layout</span>
-            <strong data-team-layout-current>Featured exec heads</strong>
-            <span className="team-layout-picker-icon" aria-hidden="true">
-              ▾
-            </span>
-          </summary>
-          <div className="team-layout-options" role="group" aria-label="Choose a team layout">
-            <button type="button" data-team-layout-option="cards" aria-pressed="false">
-              Normal
-            </button>
-            <button type="button" data-team-layout-option="featured" aria-pressed="true">
-              Featured exec heads
-            </button>
-            <button type="button" data-team-layout-option="departments" aria-pressed="false">
-              Dept groups
-            </button>
-            <button type="button" data-team-layout-option="list" aria-pressed="false">
-              small list lang
-            </button>
-          </div>
-        </details>
 
         <section className="team-roster-section" aria-labelledby="executive-board-title">
           <h2 id="executive-board-title">Executive Board Officers</h2>

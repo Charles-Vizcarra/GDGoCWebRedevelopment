@@ -219,7 +219,7 @@ export default function ProjectsPage() {
         </div>
       </header>
 
-      <main className="projects-page" data-project-layout="gallery">
+      <main className="projects-page" data-project-layout="timeline">
         <section className="projects-page-hero" aria-labelledby="projects-page-title">
           <p className="section-kicker">
             <span>Made together</span>
@@ -235,30 +235,6 @@ export default function ProjectsPage() {
             be part of shaping the future together.
           </p>
         </section>
-
-        <details className="team-layout-picker project-layout-picker">
-          <summary className="team-layout-picker-trigger">
-            <span>Project layout</span>
-            <strong data-project-layout-current>Gallery</strong>
-            <span className="team-layout-picker-icon" aria-hidden="true">
-              ▾
-            </span>
-          </summary>
-          <div className="team-layout-options" role="group" aria-label="Choose a project layout">
-            <button type="button" data-project-layout-option="gallery" aria-pressed="true">
-              Gallery
-            </button>
-            <button type="button" data-project-layout-option="editorial" aria-pressed="false">
-              Editorial
-            </button>
-            <button type="button" data-project-layout-option="masonry" aria-pressed="false">
-              Masonry
-            </button>
-            <button type="button" data-project-layout-option="timeline" aria-pressed="false">
-              Timeline
-            </button>
-          </div>
-        </details>
 
         <div className="project-layout-content">
           <section className="project-gallery-preview" aria-label="Gallery project preview">
