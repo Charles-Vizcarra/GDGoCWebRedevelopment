@@ -72,7 +72,23 @@ export default function Home() {
               </div>
       
               <div className="hero-gallery" aria-label="GDGoC community highlights">
-                <div className="gallery-art" data-slide="0">
+                <div className="gallery-art has-photo is-showing-title" data-slide="0">
+                  <div className="gallery-photos">
+                    {["DSC09748", "DSC09749", "DSC09750"].map((name, index) => (
+                      <img
+                        key={name}
+                        className="gallery-photo"
+                        src={`/assets/homepage/${name}-2400.jpg`}
+                        srcSet={`/assets/homepage/${name}-1200.jpg 1200w, /assets/homepage/${name}-2400.jpg 2400w`}
+                        sizes="(max-width: 760px) 100vw, 1300px"
+                        width="2400"
+                        height="1350"
+                        alt="GDGoC TUP Manila members gathered for a group photo at a chapter event"
+                        decoding="async"
+                        fetchPriority={index === 0 ? "high" : "low"}
+                      />
+                    ))}
+                  </div>
                   <span className="art-corner art-corner-green" aria-hidden="true"></span>
                   <span className="art-corner art-corner-yellow" aria-hidden="true"></span>
                   <span className="gallery-grid" aria-hidden="true"></span>
@@ -90,7 +106,7 @@ export default function Home() {
                   <div className="gallery-message" aria-live="polite">
                     <span className="gallery-kicker">A place to make things happen</span>
                     <strong className="gallery-title">Your community,<br />in focus.</strong>
-                    <span className="gallery-caption">Drop your group photo here</span>
+                    <span className="gallery-caption">Talks, meetups, and Google tech sessions</span>
                   </div>
                   <span className="gallery-signal" aria-hidden="true"><i></i> OPEN TO BUILDERS</span>
                   <span className="gallery-index" aria-hidden="true">01 <i></i> 03</span>

@@ -1367,10 +1367,6 @@ h1 {
   min-height: 42px;
 }
 
-.footer-actions .button-outline {
-  background: #fff;
-}
-
 .social-links {
   display: flex;
   gap: 10px;
@@ -4435,5 +4431,101 @@ html[data-theme="light"] .theme-icon-moon {
 
   .team-executive-list {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Hero gallery photographs: one per slide, under the card's HUD, text and controls. */
+.gallery-photos {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.gallery-photo {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0s linear 600ms, visibility 0s linear 600ms;
+}
+
+.gallery-art[data-slide="0"] .gallery-photo:nth-child(1),
+.gallery-art[data-slide="1"] .gallery-photo:nth-child(2),
+.gallery-art[data-slide="2"] .gallery-photo:nth-child(3) {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 600ms ease;
+}
+
+/* The photo covers the card's Google-colour corners, so they glow around its edges instead:
+   yellow top-left, red top-right, blue bottom-left, green bottom-right. */
+.gallery-art.has-photo {
+  box-shadow:
+    -30px -18px 64px -34px rgba(251, 188, 5, 0.72),
+    30px -18px 64px -34px rgba(234, 67, 53, 0.72),
+    -30px 22px 70px -34px rgba(66, 133, 244, 0.8),
+    30px 22px 70px -34px rgba(52, 168, 83, 0.75),
+    0 28px 80px rgba(0, 0, 0, 0.45);
+}
+
+.gallery-art.has-photo::after {
+  background:
+    radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(255, 255, 255, 0.12), transparent 42%),
+    rgba(0, 0, 0, 0.18);
+}
+
+.gallery-art.has-photo[data-slide]::before {
+  border-color: rgba(255, 255, 255, 0.17);
+  box-shadow:
+    0 0 0 28px rgba(234, 67, 53, 0.11),
+    0 0 0 58px rgba(66, 133, 244, 0.09),
+    0 0 45px rgba(255, 64, 84, 0.25);
+}
+
+.gallery-art.has-photo .gallery-grid {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.gallery-art.has-photo .gallery-hud,
+.gallery-art.has-photo .gallery-signal,
+.gallery-art.has-photo .gallery-index {
+  color: rgba(239, 241, 245, 0.7);
+}
+
+.gallery-art.has-photo .hud-label {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gallery-art.has-photo .gallery-message {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+
+.gallery-art.has-photo .gallery-kicker { color: #c4c9d2; }
+.gallery-art.has-photo .gallery-title { color: #f3f4f6; }
+.gallery-art.has-photo .gallery-caption { color: #c1c5ce; }
+.gallery-art.has-photo .gallery-caption:empty { display: none; }
+
+.gallery-art.has-photo[data-slide="1"] :is(.gallery-kicker, .gallery-title, .gallery-caption),
+.gallery-art.has-photo[data-slide="2"] :is(.gallery-kicker, .gallery-title, .gallery-caption) {
+  color: #f3f4f6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-photo,
+  .gallery-art[data-slide] .gallery-photo {
+    transition: none;
   }
 }

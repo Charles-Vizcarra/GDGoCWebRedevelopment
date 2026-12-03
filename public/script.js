@@ -88,7 +88,7 @@ const slides = [
   {
     kicker: "A place to make things happen",
     title: "Your community,<br />in focus.",
-    caption: "Drop your group photo here",
+    caption: "Talks, meetups, and Google tech sessions",
   },
   {
     kicker: "Learn by doing",
@@ -109,7 +109,6 @@ function showSlide(index) {
   gallery.querySelector(".gallery-kicker").textContent = slide.kicker;
   gallery.querySelector(".gallery-title").innerHTML = slide.title;
   gallery.querySelector(".gallery-caption").textContent = slide.caption;
-  gallery.classList.toggle("is-showing-title", slideIndex !== 0);
   galleryIndex.innerHTML = `${String(slideIndex + 1).padStart(2, "0")} <i></i> ${String(slides.length).padStart(2, "0")}`;
 
   galleryDots.forEach((dot, dotIndex) => {
