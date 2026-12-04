@@ -254,8 +254,7 @@ document.querySelectorAll(".tech-chip").forEach((button) => {
 });
 
 if (finePointer.matches && !reducedMotion.matches) {
-  [galleryCard, ...document.querySelectorAll(".illustration-frame")]
-    .filter(Boolean)
+  document.querySelectorAll(".illustration-frame")
     .forEach((card) => {
       card.addEventListener("pointermove", (event) => {
         const bounds = card.getBoundingClientRect();

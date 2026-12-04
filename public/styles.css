@@ -318,23 +318,10 @@ h1 {
   transition: background 300ms ease, box-shadow 300ms ease;
 }
 
-.gallery-art::before,
 .gallery-art::after {
   position: absolute;
   z-index: -1;
   content: "";
-}
-
-.gallery-art::before {
-  top: -100px;
-  right: -60px;
-  width: 300px;
-  height: 300px;
-  border: 1px solid rgba(233, 66, 53, 0.15);
-  border-radius: 42% 58% 64% 36% / 51% 42% 58% 49%;
-  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.18), 0 0 0 58px rgba(255, 255, 255, 0.12);
-  transform: rotate(28deg);
-  animation: gallery-orbit 32s linear infinite;
 }
 
 .gallery-art::after {
@@ -517,7 +504,6 @@ h1 {
 .gallery-art[data-slide="1"] .gallery-kicker { color: #42629b; }
 .gallery-art[data-slide="1"] .gallery-title { color: #1c3768; }
 .gallery-art[data-slide="1"] .gallery-caption { color: #31568f; }
-.gallery-art[data-slide="1"]::before { border-color: rgba(66, 133, 244, 0.2); }
 
 .gallery-art[data-slide="2"] {
   background:
@@ -529,7 +515,6 @@ h1 {
 .gallery-art[data-slide="2"] .gallery-kicker { color: #80621a; }
 .gallery-art[data-slide="2"] .gallery-title { color: #594510; }
 .gallery-art[data-slide="2"] .gallery-caption { color: #725818; }
-.gallery-art[data-slide="2"]::before { border-color: rgba(196, 146, 0, 0.2); }
 
 .gallery-art.is-showing-title .gallery-title {
   max-height: 130px;
@@ -599,7 +584,8 @@ h1 {
   gap: 8px;
 }
 
-.gallery-dot {
+.gallery-dot,
+.hero-secondary-art .carousel-dot-mark {
   width: 7px;
   height: 7px;
   padding: 0;
@@ -610,9 +596,15 @@ h1 {
   transition: width 180ms ease, background-color 180ms ease;
 }
 
-.gallery-dot.is-selected {
+.gallery-dot.is-selected,
+.hero-secondary-art .carousel-dot.is-active .carousel-dot-mark {
   width: 20px;
   background: var(--red);
+}
+
+/* Carousel.css scales its active dot; ours widens instead. */
+.hero-secondary-art .carousel-dot.is-active .carousel-dot-mark {
+  transform: none;
 }
 
 .gallery-decoration {
@@ -647,7 +639,7 @@ h1 {
   display: grid;
   min-height: 112px;
   overflow: hidden;
-  padding: 22px 32px;
+  padding: 35px 32px;
   place-content: center;
   gap: 14px;
   border-bottom: 1px solid #f0f1f2;
@@ -668,7 +660,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(36px, 8vw, 110px);
+  gap: clamp(36px, 7vw, 90px);
 }
 
 .partner-logo {
@@ -689,25 +681,13 @@ h1 {
   transform: translateY(-1px);
 }
 
-.partner-logo img {
+.partner-logo img,
+.partner-datacamp svg {
   display: block;
   width: auto;
-  max-width: 180px;
-  height: 32px;
+  max-width: 220px;
+  height: 38px;
   object-fit: contain;
-}
-
-.partner-github {
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.partner-github svg {
-  width: 31px;
-  height: 31px;
-  fill: currentColor;
 }
 
 .content-section {
@@ -1356,6 +1336,11 @@ h1 {
   font-size: clamp(36px, 4vw, 48px);
 }
 
+/* The heading's tight tracking pushes the "!" into the last letter. */
+.footer-main h2 > span {
+  margin-left: 0.08em;
+}
+
 .footer-main p:not(.section-kicker) {
   margin: 15px 0 0;
   color: var(--muted);
@@ -1376,45 +1361,39 @@ h1 {
 
 .social-links {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   margin-top: 23px;
 }
 
+/* Grey brand icons that take the brand's colour on hover, as on gdgoctupm.com. */
 .social-links a {
   display: grid;
-  width: 40px;
-  height: 40px;
   place-items: center;
-  border: 1px solid #e8e9eb;
-  border-radius: 50%;
-  color: #555a62;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
-}
-
-.social-links a:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #fff;
+  color: rgba(142, 144, 148, 0.5);
+  transition: color 300ms ease;
 }
 
 .social-links svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
+  width: auto;
+  height: 40px;
+  fill: currentColor;
 }
 
-.social-links a:first-child svg {
-  fill: currentColor;
-  stroke: none;
+.social-facebook:hover {
+  color: #1877f2;
 }
 
-.social-links .icon-fill {
-  fill: currentColor;
-  stroke: none;
+.social-linkedin:hover {
+  color: #0077b7;
+}
+
+.instagram-colour {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.social-instagram:hover .instagram-colour {
+  opacity: 1;
 }
 
 .footer-bottom {
@@ -1636,6 +1615,10 @@ h1 {
     border-radius: 22px;
   }
 
+  .hero .tilted-card__face {
+    border-radius: 22px;
+  }
+
   .gallery-hud {
     top: 17px;
     right: 17px;
@@ -1691,18 +1674,9 @@ h1 {
     min-width: 0;
   }
 
-  .partner-logo img {
+  .partner-logo img,
+  .partner-datacamp svg {
     max-width: min(27vw, 125px);
-    height: 25px;
-  }
-
-  .partner-github {
-    gap: 5px;
-    font-size: 13px;
-  }
-
-  .partner-github svg {
-    width: 25px;
     height: 25px;
   }
 
@@ -1862,18 +1836,22 @@ h1 {
   left: 125%;
 }
 
-.hero-gallery {
-  perspective: 1000px;
+/* Hero frames sit inside TiltedCard (app/TiltedCard.jsx): the frame sets the card's size,
+   and the card must not clip the frame's colour glow. */
+.hero .tilted-card__face {
+  position: relative;
+  overflow: visible;
 }
 
-.gallery-art {
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transform-style: preserve-3d;
-  transition: background 300ms ease, transform 220ms ease-out;
+.hero .tilted-card__glare {
+  border-radius: inherit;
 }
 
-.gallery-art::before {
-  animation: gallery-orbit 26s linear infinite;
+/* Keeps the slide text centred in the frame, where .gallery-message was before it got a depth layer. */
+.hero .tilted-card__layer {
+  position: relative;
+  inset: auto;
+  z-index: 2;
 }
 
 .gallery-art::after {
@@ -1898,11 +1876,13 @@ h1 {
   transform: scale(0.9);
 }
 
-.gallery-dot {
+.gallery-dot,
+.hero-secondary-art .carousel-dot-mark {
   position: relative;
 }
 
-.gallery-dot.is-selected::after {
+.gallery-dot.is-selected::after,
+.hero-secondary-art .carousel-dot.is-active .carousel-dot-mark::after {
   position: absolute;
   inset: -5px;
   border: 1px solid rgba(233, 66, 53, 0.35);
@@ -1929,12 +1909,42 @@ h1 {
 
 .partner-logo {
   position: relative;
-  transition: filter 240ms ease, opacity 240ms ease, transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: color 240ms ease, filter 240ms ease, opacity 240ms ease, transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .partner-logo:hover {
   transform: translateY(-4px) scale(1.06);
   filter: grayscale(0) drop-shadow(0 8px 10px rgba(23, 25, 29, 0.12));
+}
+
+/* Flat grey like the other logos until hover; the same filter functions on hover let it fade. */
+.partner-technomancer {
+  filter: brightness(0) invert(0.56);
+}
+
+.partner-technomancer:hover {
+  filter: brightness(1) invert(0) drop-shadow(0 8px 10px rgba(23, 25, 29, 0.12));
+}
+
+.partner-datacamp:hover {
+  color: var(--ink);
+}
+
+/* GitHub's logo is black, or white on dark backgrounds. */
+.partner-github img {
+  transition: filter 240ms ease;
+}
+
+.partner-github:hover img {
+  filter: brightness(0) invert(1);
+}
+
+.partner-datacamp-mark {
+  transition: fill 240ms ease;
+}
+
+.partner-datacamp:hover .partner-datacamp-mark {
+  fill: #03ef62;
 }
 
 .tech-chip {
@@ -1989,14 +1999,6 @@ h1 {
   animation: detail-arrive 220ms ease both;
 }
 
-.social-links a {
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
-}
-
-.social-links a:hover {
-  transform: translateY(-4px) rotate(-5deg);
-}
-
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -2010,10 +2012,6 @@ h1 {
 
 .reveal.is-visible.illustration-frame {
   transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-}
-
-@keyframes gallery-orbit {
-  to { transform: rotate(388deg); }
 }
 
 @keyframes hero-arrive {
@@ -2140,11 +2138,22 @@ h1 {
   line-height: 1.02;
 }
 
+/* Google's letter colours: G and g blue, o red, o yellow, l green, e red. */
 .google-wordmark {
   color: #4285f4;
-  background: linear-gradient(90deg, #4285f4 0 23%, #ea4335 24% 43%, #fbbc05 44% 64%, #4285f4 65% 77%, #34a853 78% 91%, #ea4335 92%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+}
+
+.google-wordmark > :nth-child(2),
+.google-wordmark > :nth-child(6) {
+  color: #ea4335;
+}
+
+.google-wordmark > :nth-child(3) {
+  color: #fbbc05;
+}
+
+.google-wordmark > :nth-child(5) {
+  color: #34a853;
 }
 
 .hero-description,
@@ -2161,14 +2170,6 @@ h1 {
     radial-gradient(ellipse at 98% 96%, rgba(25, 220, 91, 0.28), transparent 38%),
     #090a0d;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45), 0 0 54px rgba(66, 133, 244, 0.08);
-}
-
-.gallery-art::before {
-  border-color: rgba(255, 255, 255, 0.17);
-  box-shadow:
-    0 0 0 28px rgba(234, 67, 53, 0.11),
-    0 0 0 58px rgba(66, 133, 244, 0.09),
-    0 0 45px rgba(255, 64, 84, 0.25);
 }
 
 .gallery-art::after {
@@ -2226,11 +2227,6 @@ h1 {
   color: #f3f4f6;
 }
 
-.gallery-art[data-slide="1"]::before,
-.gallery-art[data-slide="2"]::before {
-  border-color: rgba(255, 255, 255, 0.17);
-}
-
 .gallery-arrow:hover {
   background: rgba(255, 255, 255, 0.1);
 }
@@ -2239,15 +2235,18 @@ h1 {
   stroke: #e0e3e8;
 }
 
-.gallery-dot {
+.gallery-dot,
+.hero-secondary-art .carousel-dot-mark {
   background: #525762;
 }
 
-.gallery-dot.is-selected {
+.gallery-dot.is-selected,
+.hero-secondary-art .carousel-dot.is-active .carousel-dot-mark {
   background: var(--red);
 }
 
-.gallery-dot.is-selected::after {
+.gallery-dot.is-selected::after,
+.hero-secondary-art .carousel-dot.is-active .carousel-dot-mark::after {
   border-color: rgba(255, 64, 84, 0.5);
 }
 
@@ -2261,6 +2260,10 @@ h1 {
 
 .partners-section {
   border-color: var(--line);
+}
+
+.social-links a {
+  color: #8e9094;
 }
 
 .partners-label,
@@ -2427,17 +2430,6 @@ h1 {
 
 .footer-main .section-kicker span {
   color: #ff7583;
-}
-
-.social-links a {
-  border-color: #353a44;
-  color: #d7dbe3;
-}
-
-.social-links a:hover {
-  border-color: #f3f4f6;
-  background: #f3f4f6;
-  color: #111318;
 }
 
 .footer-bottom {
@@ -3059,12 +3051,56 @@ h1 {
   margin-top: 48px;
 }
 
+/* Same ratio as the Carousel's aspectRatio in app/page.jsx, so its slides fill the card exactly. */
 .hero-secondary-art {
-  min-height: clamp(240px, 30vw, 360px);
+  min-height: 0;
+  aspect-ratio: 1.25;
 }
 
-.home-page > .hero[data-home-image-layout="wide"] .gallery-art {
+.home-page > .hero[data-home-image-layout="wide"] .hero-gallery .gallery-art {
   min-height: clamp(260px, 38vw, 460px);
+}
+
+/* The hero card is the carousel's frame, so the carousel's own panel goes.
+   Like .gallery-photos, it sits under the card's corners, grid and HUD. */
+.hero-secondary-art .carousel-container {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+/* Slides without a photo yet are placeholders: the card itself shows through. */
+.hero-secondary-art .carousel-card:not(.has-image) {
+  visibility: hidden;
+}
+
+/* Lets clicks through to the carousel dots. */
+.hero-secondary-art .gallery-grid {
+  pointer-events: none;
+}
+
+.hero-secondary-art::after {
+  display: none;
+}
+
+.hero-secondary-art .carousel-container.has-frame .carousel-stage {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.hero-secondary-art .carousel-frame-rim {
+  display: none;
+}
+
+.hero-secondary-art .carousel-controls {
+  position: absolute;
+  z-index: 11;
+  bottom: 18px;
+  left: 0;
 }
 
 .home-page > .hero[data-home-image-layout="wide"] .hero-copy {
@@ -3088,13 +3124,18 @@ h1 {
 }
 
 .home-page > .faq-section[data-home-image-layout="wide"] .faq-illustration {
-  min-height: 340px;
+  min-height: clamp(340px, 32vw, 420px);
 }
 
+/* On the right and centred top to bottom, as on gdgoctupm.com. */
 .home-page > .faq-section[data-home-image-layout="wide"] .faq-illustration img {
+  top: 0;
   right: 0;
-  width: min(58%, 420px);
-  height: 260px;
+  bottom: 0;
+  width: min(45%, 300px);
+  height: min(100%, 380px);
+  margin-block: auto;
+  object-position: center;
 }
 
 @media (max-width: 760px) {
@@ -3108,10 +3149,6 @@ h1 {
 
   .home-page > .hero[data-home-image-layout="wide"] .hero-gallery {
     grid-column: auto;
-  }
-
-  .hero-secondary-art {
-    min-height: clamp(240px, 72vw, 340px);
   }
 
   .hero-secondary-frame {
@@ -4491,8 +4528,10 @@ html[data-theme="light"] .theme-icon-moon {
 
 /* The photo covers the card's Google-colour corners, so they glow around its edges instead:
    one GDG colour per side (top red, right blue, bottom green, left yellow), since a shadow spans a whole edge
-   and corner-placed colours blended into orange and teal. Negative spread keeps each colour off the corners. */
-.gallery-art.has-photo {
+   and corner-placed colours blended into orange and teal. Negative spread keeps each colour off the corners.
+   The secondary hero card keeps the glow while its slides are still placeholders. */
+.gallery-art.has-photo,
+.gallery-art.hero-secondary-art {
   box-shadow:
     0 -14px 28px -16px rgba(234, 67, 53, 0.7),
     14px 0 28px -16px rgba(66, 133, 244, 0.7),
@@ -4509,14 +4548,6 @@ html[data-theme="light"] .theme-icon-moon {
   background:
     radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(255, 255, 255, 0.12), transparent 42%),
     rgba(0, 0, 0, 0.18);
-}
-
-.gallery-art.has-photo[data-slide]::before {
-  border-color: rgba(255, 255, 255, 0.17);
-  box-shadow:
-    0 0 0 28px rgba(234, 67, 53, 0.11),
-    0 0 0 58px rgba(66, 133, 244, 0.09),
-    0 0 45px rgba(255, 64, 84, 0.25);
 }
 
 .gallery-art.has-photo .gallery-grid {
