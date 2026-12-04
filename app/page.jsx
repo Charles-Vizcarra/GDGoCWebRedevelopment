@@ -3,8 +3,8 @@ export default function Home() {
     <>
       <div className="scroll-progress" aria-hidden="true"><span></span></div>
           <header className="site-header">
-            <a className="brand" href="#" aria-label="GDGoC TUP Manila home">
-              <img className="brand-mark" src="assets/gdgoc-mark.png" alt="" aria-hidden="true" />
+            <a className="brand" href="/" aria-label="GDGoC TUP Manila home">
+              <img className="brand-mark" src="/assets/gdgoc-mark.png" alt="" aria-hidden="true" />
               <span className="brand-name">
                 <strong>GDGoC</strong>
                 <small>TUP Manila</small>
@@ -33,6 +33,7 @@ export default function Home() {
                   <text x="20" y="64" fontFamily="Pacifico, cursive" fontSize="48" fill="#CC1F78">SheBuilds</text>
                 </svg>
               </a>
+              <a className="nav-link nav-link-mobile" href="/login">Sign in</a>
             </nav>
       
             <div className="header-actions">
@@ -78,8 +79,8 @@ export default function Home() {
                       <img
                         key={name}
                         className="gallery-photo"
-                        src={`/assets/homepage/${name}-2400.jpg`}
-                        srcSet={`/assets/homepage/${name}-1200.jpg 1200w, /assets/homepage/${name}-2400.jpg 2400w`}
+                        src={`/assets/homepage/${name}-2400.webp`}
+                        srcSet={`/assets/homepage/${name}-1200.webp 1200w, /assets/homepage/${name}-2400.webp 2400w`}
                         sizes="(max-width: 760px) 100vw, 1300px"
                         width="2400"
                         height="1350"
@@ -159,14 +160,14 @@ export default function Home() {
               <div className="partner-list">
                 <a className="partner-logo" href="https://www.datacamp.com/" target="_blank" rel="noreferrer" aria-label="DataCamp">
                   <img
-                    src="https://www.gdgoctupm.com/assets/datacamp_1-BR4SHKHa.png"
+                    src="/assets/partners/datacamp.png"
                     alt="DataCamp"
                     loading="lazy"
                   />
                 </a>
                 <a className="partner-logo" href="https://technomancer.biz/" target="_blank" rel="noreferrer" aria-label="Technomancer">
                   <img
-                    src="https://www.gdgoctupm.com/assets/technomancer_1-kJcDoUEl.png"
+                    src="/assets/partners/technomancer.png"
                     alt="Technomancer"
                     loading="lazy"
                   />
@@ -196,7 +197,7 @@ export default function Home() {
                     <span><i className="value-check" aria-hidden="true">✓</i> All programs welcome</span>
                     <span><i className="value-check" aria-hidden="true">✓</i> Learn from each other</span>
                   </div>
-                  <a className="button button-dark" href="https://www.gdgoctupm.com/team">
+                  <a className="button button-dark" href="/team">
                     Meet the team <span aria-hidden="true">↗</span>
                   </a>
                 </div>
@@ -293,7 +294,7 @@ export default function Home() {
                 <div className="faq-illustration">
                   <h2 id="faq-title">Questions?<br /><span>We’ve got you.</span></h2>
                   <img
-                    src="https://www.gdgoctupm.com/assets/faqs-C0Dz_e64.png"
+                    src="/assets/faqs.png"
                     alt="Illustration of a student considering a question"
                     loading="lazy"
                   />
@@ -373,7 +374,7 @@ export default function Home() {
             </div>
             <div className="footer-bottom">
               <a className="footer-brand" href="/" aria-label="GDGoC TUP Manila, back to home">
-                <img className="brand-mark" src="assets/gdgoc-mark.png" alt="" aria-hidden="true" />
+                <img className="brand-mark" src="/assets/gdgoc-mark.png" alt="" aria-hidden="true" />
                 <span className="brand-name">
                   <strong>Google Developer Groups on Campus</strong>
                   <small>Technological University of the Philippines — Manila</small>

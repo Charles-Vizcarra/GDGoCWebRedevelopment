@@ -27,6 +27,8 @@
 }
 
 html {
+  /* Short pages (login) would otherwise show the body's gradient background tiling below the content. */
+  min-height: 100%;
   scroll-behavior: smooth;
 }
 
@@ -118,6 +120,11 @@ button {
 .nav-link.is-active {
   color: var(--red-dark);
   font-weight: 600;
+}
+
+/* Sign in lives in the header actions on desktop; the mobile menu gets its own copy. */
+.nav-link-mobile {
+  display: none;
 }
 
 .shebuilds-link {
@@ -2596,6 +2603,18 @@ h1 {
   letter-spacing: 0.04em;
 }
 
+.login-status:empty {
+  display: none;
+}
+
+.login-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .login-slide {
     transition: none;
@@ -3018,7 +3037,20 @@ h1 {
   grid-column: 1 / -1;
   width: 100%;
   margin: 0;
-  margin-top:-72px;
+  /* Pulls the photo up into the hero's top padding, but always leaves 24px below the header. */
+  margin-top: max(-72px, calc(24px - clamp(56px, 8vw, 114px)));
+}
+
+@media (max-width: 900px) {
+  .home-page > .hero[data-home-image-layout="wide"] .hero-gallery {
+    margin-top: -48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page > .hero[data-home-image-layout="wide"] .hero-gallery {
+    margin-top: -32px;
+  }
 }
 
 .hero-secondary-frame {
@@ -3137,6 +3169,10 @@ html[data-theme="light"] .theme-icon-moon {
   .header-actions > .sign-in,
   .header-actions > .button {
     display: none;
+  }
+
+  .navigation .nav-link-mobile {
+    display: block;
   }
 
   .theme-toggle {
@@ -4009,9 +4045,12 @@ html[data-theme="light"] .theme-icon-moon {
   --team-accent: var(--blue);
   position: relative;
   display: flex;
+  /* Width follows the column and height follows aspect-ratio, growing when the content needs more room.
+     clip (not hidden) keeps the card from being a scroll container, which would turn that growth off. */
+  width: 100%;
   min-width: 0;
   flex-direction: column;
-  overflow: hidden;
+  overflow: clip;
   aspect-ratio: 0.72;
   padding: 18px;
   border: 1px solid rgba(255, 255, 255, 0.55);
@@ -4123,10 +4162,6 @@ html[data-theme="light"] .theme-icon-moon {
   gap: 20px;
 }
 
-.team-featured-grid .team-member-card {
-  min-height: 420px;
-}
-
 .team-featured-grid .team-member-name {
   font-size: 16px;
 }
@@ -4144,13 +4179,16 @@ html[data-theme="light"] .theme-icon-moon {
   gap: 20px;
 }
 
+/* Five columns are too narrow for the card content on tablets; phones already drop to two. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .team-compact-roster .team-compact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .team-compact-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
-}
-
-.team-compact-grid .team-member-card {
-  min-height: 250px;
 }
 
 .team-compact-grid .team-member-name {
@@ -4162,7 +4200,6 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 .team-compact-roster .team-compact-grid .team-member-card {
-  min-height: 250px;
   padding: 12px;
 }
 
@@ -4407,20 +4444,6 @@ html[data-theme="light"] .theme-icon-moon {
     grid-template-columns: 1fr;
   }
 
-  .team-page[data-team-layout="cards"] .team-executive-cards,
-  .team-page[data-team-layout="cards"] .department-member-grid,
-  .team-page[data-team-layout="featured"] .department-member-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .team-compact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .department-member-grid {
-    grid-template-columns: 1fr;
-  }
-
   .team-member-info {
     padding: 14px 9px 16px;
   }
@@ -4467,13 +4490,18 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 /* The photo covers the card's Google-colour corners, so they glow around its edges instead:
-   yellow top-left, red top-right, blue bottom-left, green bottom-right. */
+   one GDG colour per side (top red, right blue, bottom green, left yellow), since a shadow spans a whole edge
+   and corner-placed colours blended into orange and teal. Negative spread keeps each colour off the corners. */
 .gallery-art.has-photo {
   box-shadow:
-    -30px -18px 64px -34px rgba(251, 188, 5, 0.72),
-    30px -18px 64px -34px rgba(234, 67, 53, 0.72),
-    -30px 22px 70px -34px rgba(66, 133, 244, 0.8),
-    30px 22px 70px -34px rgba(52, 168, 83, 0.75),
+    0 -14px 28px -16px rgba(234, 67, 53, 0.7),
+    14px 0 28px -16px rgba(66, 133, 244, 0.7),
+    0 14px 28px -16px rgba(52, 168, 83, 0.7),
+    -14px 0 28px -16px rgba(249, 171, 0, 0.75),
+    0 -38px 88px -30px rgba(234, 67, 53, 0.8),
+    38px 0 88px -30px rgba(66, 133, 244, 0.8),
+    0 38px 88px -30px rgba(52, 168, 83, 0.8),
+    -38px 0 88px -30px rgba(249, 171, 0, 0.85),
     0 28px 80px rgba(0, 0, 0, 0.45);
 }
 

@@ -189,6 +189,7 @@ export default function ProjectsPage() {
               </text>
             </svg>
           </a>
+          <a className="nav-link nav-link-mobile" href="/login">Sign in</a>
         </nav>
 
         <div className="header-actions">
@@ -284,7 +285,7 @@ export default function ProjectsPage() {
                     <i aria-hidden="true"></i>
                   </div>
                   <article className="project-timeline-card">
-                    <div className="project-preview-image" aria-label="Project image placeholder">
+                    <div className="project-preview-image" role="img" aria-label="Project image placeholder">
                       <span>Project image</span>
                       <small>{String(index + 1).padStart(2, "0")}</small>
                     </div>

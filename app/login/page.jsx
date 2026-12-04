@@ -87,6 +87,7 @@ export default function LoginPage() {
               </text>
             </svg>
           </a>
+          <a className="nav-link nav-link-mobile is-active" href="/login" aria-current="page">Sign in</a>
         </nav>
 
         <div className="header-actions">
@@ -145,6 +146,7 @@ export default function LoginPage() {
             <button className="button button-red login-submit" type="submit" disabled>
               Sign in
             </button>
+            <p className="login-status" role="status" aria-live="polite"></p>
           </form>
 
           <a className="login-back-link" href="/">

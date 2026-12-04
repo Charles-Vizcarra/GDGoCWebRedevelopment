@@ -5,6 +5,7 @@ export const metadata = {
   title: "GDGoC TUP Manila — Build what's next",
   description:
     "Learn, build, and grow with Google Developer Groups on Campus at TUP Manila.",
+  icons: { icon: "/assets/gdgoc-mark.png" },
 };
 
 export const viewport = {

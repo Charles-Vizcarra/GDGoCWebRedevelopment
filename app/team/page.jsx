@@ -133,6 +133,7 @@ export default function TeamPage() {
               </text>
             </svg>
           </a>
+          <a className="nav-link nav-link-mobile" href="/login">Sign in</a>
         </nav>
 
         <div className="header-actions">

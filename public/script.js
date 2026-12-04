@@ -8,32 +8,48 @@ function setTheme(theme) {
   const selectedTheme = isLight ? "light" : "dark";
   document.documentElement.dataset.theme = selectedTheme;
   lightThemeStylesheet.disabled = !isLight;
-  themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
-  themeToggle.setAttribute("aria-pressed", String(isLight));
-  themeToggle.querySelector(".theme-toggle-label").textContent = `${isLight ? "Dark" : "Light"} mode`;
+  // Pages without the site header (such as the 404 page) have no toggle to update.
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+    themeToggle.querySelector(".theme-toggle-label").textContent = `${isLight ? "Dark" : "Light"} mode`;
+  }
   window.localStorage.setItem("gdgoc-theme", selectedTheme);
   document.cookie = `gdgoc-theme=${selectedTheme}; Path=/; Max-Age=31536000; SameSite=Lax`;
 }
 
 setTheme(window.localStorage.getItem("gdgoc-theme") === "light" ? "light" : "dark");
-themeToggle.addEventListener("click", () => {
+themeToggle?.addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
 
-menuToggle.addEventListener("click", () => {
-  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-  menuToggle.setAttribute("aria-label", isExpanded ? "Open navigation" : "Close navigation");
-  navigation.classList.toggle("is-open", !isExpanded);
-});
+if (menuToggle && navigation) {
+  menuToggle.addEventListener("click", () => {
+    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+    menuToggle.setAttribute("aria-label", isExpanded ? "Open navigation" : "Close navigation");
+    navigation.classList.toggle("is-open", !isExpanded);
+  });
 
-navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
+  function closeMenu() {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
     navigation.classList.remove("is-open");
   }
-});
+
+  navigation.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navigation.classList.contains("is-open")) {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+}
 
 const loginForm = document.querySelector(".login-form");
 
@@ -48,8 +64,11 @@ if (loginForm) {
   loginInputs.forEach((input) => {
     input.addEventListener("input", updateLoginButton);
   });
+  // Authentication is not connected yet, so say so instead of silently doing nothing.
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    loginForm.querySelector(".login-status").textContent =
+      "Member sign-in isn't available yet. Please check back soon.";
   });
 }
 
@@ -176,8 +195,10 @@ let scrollTicking = false;
 function updateScrollUI() {
   const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
-  scrollProgress.style.transform = `scaleX(${progress})`;
-  header.classList.toggle("is-scrolled", window.scrollY > 24);
+  if (scrollProgress) {
+    scrollProgress.style.transform = `scaleX(${progress})`;
+  }
+  header?.classList.toggle("is-scrolled", window.scrollY > 24);
   scrollTicking = false;
 }
 
