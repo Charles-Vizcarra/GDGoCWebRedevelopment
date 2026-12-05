@@ -67,7 +67,7 @@ export default function Home() {
                 <svg className="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
                 </svg>
-                <span className="theme-toggle-label">Light mode</span>
+                <span className="theme-toggle-label"></span>
               </button>
               <a className="button button-small button-red" href="#join">Join GDGoC</a>
             </div>

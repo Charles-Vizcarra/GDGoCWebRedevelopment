@@ -12,15 +12,51 @@ function setTheme(theme) {
   if (themeToggle) {
     themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
     themeToggle.setAttribute("aria-pressed", String(isLight));
-    themeToggle.querySelector(".theme-toggle-label").textContent = `${isLight ? "Dark" : "Light"} mode`;
   }
   window.localStorage.setItem("gdgoc-theme", selectedTheme);
   document.cookie = `gdgoc-theme=${selectedTheme}; Path=/; Max-Age=31536000; SameSite=Lax`;
 }
 
 setTheme(window.localStorage.getItem("gdgoc-theme") === "light" ? "light" : "dark");
-themeToggle?.addEventListener("click", () => {
-  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+// Where the circular reveal is unavailable, colours fade through the .theme-anim transitions in styles.css.
+let themeFadeTimer;
+function crossfadeTheme(theme) {
+  document.documentElement.classList.add("theme-anim");
+  setTheme(theme);
+  window.clearTimeout(themeFadeTimer);
+  themeFadeTimer = window.setTimeout(() => document.documentElement.classList.remove("theme-anim"), 520);
+}
+
+// The new theme spreads in a circle from the toggle (View Transitions API), as on the portfolio site.
+themeToggle?.addEventListener("click", (event) => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    crossfadeTheme(nextTheme);
+    return;
+  }
+  const bounds = themeToggle.getBoundingClientRect();
+  const x = event.clientX || bounds.left + bounds.width / 2;
+  const y = event.clientY || bounds.top + bounds.height / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const transition = document.startViewTransition(() => {
+    setTheme(nextTheme);
+    // The light stylesheet downloads only once enabled; wait for it so the new snapshot is fully styled.
+    if (nextTheme === "light" && !lightThemeStylesheet.sheet) {
+      return new Promise((resolve) => {
+        lightThemeStylesheet.addEventListener("load", resolve, { once: true });
+        lightThemeStylesheet.addEventListener("error", resolve, { once: true });
+      });
+    }
+  });
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 540, easing: "cubic-bezier(.32, .08, .24, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    })
+    .catch(() => {});
 });
 
 if (menuToggle && navigation) {

@@ -127,12 +127,21 @@ button {
   display: none;
 }
 
+/* Breathes like the SheBuilds link on gdgoctupm.com, which animates the link itself;
+   that keeps the scaling on the GPU instead of redrawing the SVG text every frame. */
 .shebuilds-link {
   display: inline-flex;
   width: 82px;
   height: 34px;
   align-items: center;
   justify-content: center;
+  transform-origin: center;
+  animation: shebuilds-breathe 2.5s ease-in-out infinite;
+  transition: filter 300ms ease;
+}
+
+.shebuilds-link:hover {
+  filter: brightness(1.2);
 }
 
 .shebuilds-link::after {
@@ -144,11 +153,23 @@ button {
   width: 82px;
   height: 34px;
   overflow: visible;
-  transition: transform 180ms ease;
 }
 
-.shebuilds-link:hover .shebuilds-wordmark {
-  transform: rotate(-2deg) scale(1.05);
+@keyframes shebuilds-breathe {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(0.9);
+  }
+
+  50% {
+    transform: rotate(-5deg) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shebuilds-link {
+    animation: none;
+  }
 }
 
 .header-actions {
@@ -1502,6 +1523,17 @@ h1 {
 
   .nav-link {
     padding: 12px 10px;
+  }
+
+  /* In the menu each link is only as wide as its text, so the hover and active line matches the word. */
+  .navigation .nav-link {
+    align-self: flex-start;
+  }
+
+  .navigation .nav-link::after {
+    right: 10px;
+    bottom: 6px;
+    left: 10px;
   }
 
   .header-actions {
@@ -3138,6 +3170,13 @@ h1 {
   object-position: center;
 }
 
+/* On phones the heading reaches into the image's column, so the image sits at the bottom to clear it. */
+@media (max-width: 640px) {
+  .home-page > .faq-section[data-home-image-layout="wide"] .faq-illustration img {
+    object-position: bottom;
+  }
+}
+
 @media (max-width: 760px) {
   .login-slideshow {
     min-height: 300px;
@@ -3183,6 +3222,15 @@ h1 {
 
 .theme-icon-moon {
   display: none;
+}
+
+/* Written from data-theme (set by the server from the cookie) so a refresh shows the right label at once. */
+.theme-toggle-label::before {
+  content: "Light mode";
+}
+
+html[data-theme="light"] .theme-toggle-label::before {
+  content: "Dark mode";
 }
 
 html[data-theme="light"] .theme-icon-sun {
@@ -4596,5 +4644,31 @@ html[data-theme="light"] .theme-icon-moon {
 @media (prefers-reduced-motion: reduce) {
   .gallery-art[data-slide] .gallery-photo:nth-child(n) {
     transition: none;
+  }
+}
+
+/* Theme switch, ported from the portfolio site: script.js grows the new theme in a circle through
+   a view transition, so the browser's default crossfade of the two snapshots is turned off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Without view transitions, colours fade instead. */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, fill 0.5s ease,
+    stroke 0.5s ease, box-shadow 0.5s ease, outline-color 0.5s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-anim,
+  html.theme-anim *,
+  html.theme-anim *::before,
+  html.theme-anim *::after {
+    transition: none !important;
   }
 }
