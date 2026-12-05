@@ -160,18 +160,10 @@ if (gallery && galleryCard) {
     if (!reducedMotion.matches && !autoplayPaused && !document.hidden) {
       autoplayTimer = window.setInterval(() => {
         showSlide(Number(gallery.dataset.slide) + 1);
-      }, 6500);
+      }, 3000);
     }
   }
 
-  galleryCard.addEventListener("pointerenter", () => {
-    autoplayPaused = true;
-    stopAutoplay();
-  });
-  galleryCard.addEventListener("pointerleave", () => {
-    autoplayPaused = false;
-    startAutoplay();
-  });
   galleryCard.addEventListener("focusin", () => {
     autoplayPaused = true;
     stopAutoplay();

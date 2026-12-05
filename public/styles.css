@@ -4502,8 +4502,12 @@ html[data-theme="light"] .theme-icon-moon {
   overflow: hidden;
   border-radius: inherit;
   pointer-events: none;
+  /* The Carousel's tilt uses 1000px on a 300px card; this card is about four times wider. */
+  perspective: 2200px;
 }
 
+/* Photos turn like the community-photos Carousel's "tilt" effect: the next photo swings in
+   from the right while the current one swings away to the left (and the reverse going back). */
 .gallery-photo {
   position: absolute;
   z-index: 0;
@@ -4512,18 +4516,25 @@ html[data-theme="light"] .theme-icon-moon {
   height: 100%;
   object-fit: cover;
   object-position: 50% 62%;
-  opacity: 0;
   visibility: hidden;
-  transition: opacity 0s linear 600ms, visibility 0s linear 600ms;
+  backface-visibility: hidden;
+  transform: translateX(100%) rotateY(-90deg);
+  transition: transform 600ms cubic-bezier(0.25, 1, 0.5, 1), visibility 0s linear 600ms;
+}
+
+.gallery-art[data-slide="0"] .gallery-photo:nth-child(3),
+.gallery-art[data-slide="1"] .gallery-photo:nth-child(1),
+.gallery-art[data-slide="2"] .gallery-photo:nth-child(2) {
+  transform: translateX(-100%) rotateY(90deg);
 }
 
 .gallery-art[data-slide="0"] .gallery-photo:nth-child(1),
 .gallery-art[data-slide="1"] .gallery-photo:nth-child(2),
 .gallery-art[data-slide="2"] .gallery-photo:nth-child(3) {
   z-index: 1;
-  opacity: 1;
   visibility: visible;
-  transition: opacity 600ms ease;
+  transform: none;
+  transition: transform 600ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 /* The photo covers the card's Google-colour corners, so they glow around its edges instead:
@@ -4583,8 +4594,7 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-photo,
-  .gallery-art[data-slide] .gallery-photo {
+  .gallery-art[data-slide] .gallery-photo:nth-child(n) {
     transition: none;
   }
 }
